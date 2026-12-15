@@ -1,16 +1,65 @@
-# counter
+# Munchkin Level Counter
 
-A new Flutter project.
+A small Flutter app for tracking each player's level and gold during a game of Munchkin.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Pick 3, 4, 5 or 6 players
+- Rename each player by tapping their name
+- Raise or lower each player's level from 1 to 10; reaching 10 highlights the winner
+- Add or remove gold in steps of 100 (it never drops below 0)
+- "New game" button resets every level and all gold, and keeps the names
+- Munchkin-style font and app icon
 
-A few resources to get you started if this is your first Flutter project:
+## Platforms
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Android and iOS only.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Requirements
+
+- Flutter (stable channel), Dart 3.14 or newer
+- Android Studio / Android SDK for Android, Xcode for iOS
+
+## Getting started
+
+```sh
+git clone git@github.com:MrBertemes/MunchkinLevelCounter.git
+cd MunchkinLevelCounter
+flutter pub get
+flutter run
+```
+
+## Testing
+
+```sh
+flutter test
+```
+
+## Building
+
+```sh
+flutter build apk   # Android
+flutter build ios   # iOS (requires macOS + Xcode)
+```
+
+## Regenerating the app icon
+
+The icon comes from `assets/logo.png` and `assets/logo_fore.png`:
+
+```sh
+dart run flutter_launcher_icons
+```
+
+## Project structure
+
+```
+lib/
+  main.dart            # App entry and routes
+  pages/choice.dart    # Player-count selection
+  pages/counting.dart  # Player list and game state
+  widgets/player.dart  # Level and gold controls for one player
+```
+
+## License
+
+See [LICENSE](LICENSE).

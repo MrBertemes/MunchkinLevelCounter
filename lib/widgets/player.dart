@@ -1,112 +1,101 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-class Player extends StatefulWidget {
-  const Player({super.key});
+const maxLevel = 10;
 
-  @override
-  State<Player> createState() => _PlayerState();
-}
+class Player extends StatelessWidget {
+  final String name;
+  final int level;
+  final int gold;
+  final ValueChanged<String> onNameChanged;
+  final ValueChanged<int> onLevelChanged;
+  final ValueChanged<int> onGoldChanged;
 
-class _PlayerState extends State<Player> {
-  late TextEditingController level;
-  late TextEditingController gold;
-
-  @override
-  void initState() {
-    level = TextEditingController();
-    level.text = '1';
-    gold = TextEditingController();
-    gold.text = '0';
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    level.dispose();
-    gold.dispose();
-    super.dispose();
-  }
+  const Player({
+    super.key,
+    required this.name,
+    required this.level,
+    required this.gold,
+    required this.onNameChanged,
+    required this.onLevelChanged,
+    required this.onGoldChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        children: [
-          Row(
-            // Level
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              IconButton(
-                onPressed: () {
-                  var num = int.parse(level.text);
-                  if (num > 1) {
-                    num = num - 1;
-                    setState(() {
-                      level.text = num.toString();
-                    });
-                  }
-                },
-                icon: const Icon(Icons.arrow_back_ios_rounded),
+    final won = level >= maxLevel;
+    return Card(
+      elevation: 4,
+      color: won ? Colors.amber.shade200 : null,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+        child: Column(
+          children: [
+            TextFormField(
+              initialValue: name,
+              onChanged: onNameChanged,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleLarge,
+              decoration: InputDecoration(
+                border: InputBorder.none,
+                suffixIcon: won ? const Icon(Icons.emoji_events) : null,
               ),
-              Center(
-                child: Text(
-                  level.text,
-                  style: const TextStyle(
-                    fontFamily: 'Munchkin',
-                  ),
-                ),
-              ),
-              IconButton(
-                onPressed: () {
-                  var num = int.parse(level.text);
-                  num = num + 1;
-                  setState(() {
-                    level.text = num.toString();
-                  });
-                },
-                icon: const Icon(Icons.arrow_forward_ios_rounded),
-              ),
-            ],
-          ),
-          Row(
-            // Gold
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              IconButton(
-                onPressed: () {
-                  var num = int.parse(gold.text);
-                  if (num > 0) {
-                    num = num - 100;
-                    setState(() {
-                      gold.text = num.toString();
-                    });
-                  }
-                },
-                icon: const Icon(Icons.arrow_back_ios_rounded),
-              ),
-              Center(
-                child: Text(
-                  gold.text,
-                  style: const TextStyle(
-                    fontFamily: 'Munchkin',
-                  ),
-                ),
-              ),
-              IconButton(
-                onPressed: () {
-                  var num = int.parse(gold.text);
-                  num = num + 100;
-                  setState(() {
-                    gold.text = num.toString();
-                  });
-                },
-                icon: const Icon(Icons.arrow_forward_ios_rounded),
-              ),
-            ],
-          ),
-        ],
+            ),
+            _Stepper(
+              label: 'Level',
+              value: level,
+              onMinus: level > 1 ? () => onLevelChanged(level - 1) : null,
+              onPlus: won ? null : () => onLevelChanged(level + 1),
+            ),
+            const SizedBox(height: 8),
+            _Stepper(
+              label: 'Gold',
+              value: gold,
+              onMinus: gold > 0 ? () => onGoldChanged(gold - 100) : null,
+              onPlus: () => onGoldChanged(gold + 100),
+            ),
+          ],
+        ),
       ),
+    );
+  }
+}
+
+class _Stepper extends StatelessWidget {
+  final String label;
+  final int value;
+  final VoidCallback? onMinus;
+  final VoidCallback? onPlus;
+
+  const _Stepper({
+    required this.label,
+    required this.value,
+    this.onMinus,
+    this.onPlus,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        IconButton.filledTonal(
+          tooltip: 'Decrease $label',
+          onPressed: onMinus,
+          icon: const Icon(Icons.remove),
+        ),
+        Column(
+          children: [
+            Text(label, style: text.labelMedium),
+            Text('$value', style: text.headlineMedium),
+          ],
+        ),
+        IconButton.filledTonal(
+          tooltip: 'Increase $label',
+          onPressed: onPlus,
+          icon: const Icon(Icons.add),
+        ),
+      ],
     );
   }
 }

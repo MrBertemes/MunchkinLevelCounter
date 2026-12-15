@@ -1,71 +1,32 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Choice extends StatelessWidget {
   const Choice({super.key});
 
   @override
   Widget build(BuildContext context) {
-    Size sizes = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
-      body: Center(
+      body: SafeArea(
+        child: Center(
           child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            child: ElevatedButton(
-              style: ButtonStyle(
-                minimumSize: MaterialStateProperty.resolveWith(
-                    (states) => Size(sizes.width * 0.50, sizes.height * 0.15)),
-              ),
-              onPressed: () {
-                Navigator.pushNamed(context, '/count', arguments: 3);
-              },
-              child: const Text('3', style: TextStyle(fontFamily: 'Munchkin')),
-            ),
-          ),
-          Container(
-            padding: const EdgeInsets.all(8),
-            child: ElevatedButton(
-              style: ButtonStyle(
-                minimumSize: MaterialStateProperty.resolveWith(
-                  (states) => Size(sizes.width * 0.50, sizes.height * 0.15),
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Text('How many players?',
+                  style: Theme.of(context).textTheme.headlineSmall),
+              for (final n in [3, 4, 5, 6])
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: Size(size.width * 0.5, size.height * 0.12),
+                  ),
+                  onPressed: () =>
+                      Navigator.pushNamed(context, '/count', arguments: n),
+                  child: Text('$n', style: const TextStyle(fontSize: 32)),
                 ),
-              ),
-              onPressed: () {
-                Navigator.pushNamed(context, '/count', arguments: 4);
-              },
-              child: const Text('4', style: TextStyle(fontFamily: 'Munchkin')),
-            ),
+            ],
           ),
-          Container(
-            padding: const EdgeInsets.all(8),
-            child: ElevatedButton(
-              style: ButtonStyle(
-                minimumSize: MaterialStateProperty.resolveWith(
-                    (states) => Size(sizes.width * 0.50, sizes.height * 0.15)),
-              ),
-              onPressed: () {
-                Navigator.pushNamed(context, '/count', arguments: 5);
-              },
-              child: const Text('5', style: TextStyle(fontFamily: 'Munchkin')),
-            ),
-          ),
-          Container(
-            padding: const EdgeInsets.all(8),
-            child: ElevatedButton(
-              style: ButtonStyle(
-                minimumSize: MaterialStateProperty.resolveWith(
-                    (states) => Size(sizes.width * 0.50, sizes.height * 0.15)),
-              ),
-              onPressed: () {
-                Navigator.pushNamed(context, '/count', arguments: 6);
-              },
-              child: const Text('6', style: TextStyle(fontFamily: 'Munchkin')),
-            ),
-          ),
-        ],
-      )),
+        ),
+      ),
     );
   }
 }
