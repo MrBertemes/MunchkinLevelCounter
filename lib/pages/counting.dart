@@ -2,6 +2,7 @@ import 'package:counter/widgets/player.dart';
 import 'package:flutter/services.dart';
 import 'package:counter/widgets/theme_toggle.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 class Counting extends StatefulWidget {
   final int numberOfPlayers;
@@ -39,6 +40,7 @@ class _CountingState extends State<Counting> {
   @override
   void dispose() {
     SystemChrome.setPreferredOrientations([]);
+    WakelockPlus.disable();
     super.dispose();
   }
 
@@ -47,6 +49,8 @@ class _CountingState extends State<Counting> {
     SystemChrome.setPreferredOrientations(
       on ? [DeviceOrientation.portraitUp] : [],
     );
+    // Nobody touches the phone for long stretches while it lies on the table.
+    WakelockPlus.toggle(enable: on);
     setState(() => _desk = on);
   }
 
