@@ -9,6 +9,7 @@ A small Flutter app for tracking each player's level and gold during a game of M
 - Rename each player by tapping their name
 - Raise or lower each player's level from 1 to 10; reaching 10 highlights the winner
 - Add or remove gold in steps of 100 (it never drops below 0)
+- Desk mode: lay the phone flat in the middle of the table, and each player's card sits on their side of the screen, turned to face them (seated clockwise from the bottom edge)
 - "New game" button resets every level and all gold, and keeps the names
 - Light and dark theme: follows the system setting until you pick one with the toggle, and the app remembers your choice
 - Munchkin-style font and app icon

@@ -1,4 +1,5 @@
 import 'package:counter/main.dart';
+import 'package:counter/pages/counting.dart';
 import 'package:counter/widgets/theme_toggle.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,6 +22,9 @@ Future<void> openGame(
       : Brightness.light;
   addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
   themeMode.value = ThemeMode.system;
+  await tester.pumpWidget(
+    const SizedBox(),
+  ); // fresh app, back on the choice page
   await tester.pumpWidget(const MunchkinApp());
   await tester.tap(find.text('$players'));
   await tester.pumpAndSettle();
@@ -38,6 +42,7 @@ void main() {
         // Large gold value is the widest content.
         for (var i = 0; i < 120; i++) {
           await tester.tap(find.byTooltip('Increase Gold').last);
+          await tester.pump();
         }
         await tester.pump();
         expect(tester.takeException(), isNull);
@@ -88,5 +93,57 @@ void main() {
     SharedPreferences.setMockInitialValues({'themeMode': 'bogus'});
     await loadThemeMode();
     expect(themeMode.value, ThemeMode.system);
+  });
+
+  for (final size in screens) {
+    testWidgets('desk mode fits 3-6 players on $size', (tester) async {
+      for (var n = 3; n <= 6; n++) {
+        await openGame(tester, size, n);
+        await tester.tap(find.byTooltip('Desk mode'));
+        await tester.pumpAndSettle();
+        for (var i = 0; i < 120; i++) {
+          await tester.tap(find.byTooltip('Increase Gold').last);
+          await tester.pump();
+        }
+        await tester.pump();
+        expect(tester.takeException(), isNull, reason: '$n players');
+        for (var p = 1; p <= n; p++) {
+          expect(find.text('Player $p').hitTestable(), findsOneWidget);
+        }
+        // One rotated card per seat that isn't the bottom edge.
+        final turns = tester
+            .widgetList<RotatedBox>(find.byType(RotatedBox))
+            .map((b) => b.quarterTurns);
+        final seats = deskSeats[n]!;
+        expect(
+          turns.where((t) => t == 1).length,
+          seats.where((s) => s == Seat.left).length,
+        );
+        expect(
+          turns.where((t) => t == 2).length,
+          seats.where((s) => s == Seat.top).length,
+        );
+        expect(
+          turns.where((t) => t == 3).length,
+          seats.where((s) => s == Seat.right).length,
+        );
+
+        await tester.tap(find.byTooltip('Exit desk mode'));
+        await tester.pumpAndSettle();
+        expect(find.byTooltip('Desk mode'), findsOneWidget);
+        expect(find.byType(RotatedBox), findsNothing);
+      }
+    });
+  }
+
+  testWidgets('scores carry over into desk mode', (tester) async {
+    await openGame(tester, screens[1], 4);
+    await tester.tap(find.byTooltip('Increase Level').first);
+    await tester.pump();
+    await tester.tap(find.byTooltip('Increase Level').first);
+    await tester.pump();
+    await tester.tap(find.byTooltip('Desk mode'));
+    await tester.pumpAndSettle();
+    expect(find.text('3'), findsOneWidget);
   });
 }
