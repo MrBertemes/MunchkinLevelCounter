@@ -1,4 +1,5 @@
 import 'package:counter/widgets/player.dart';
+import 'package:counter/widgets/theme_toggle.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Counting extends StatefulWidget {
@@ -10,8 +11,10 @@ class Counting extends StatefulWidget {
 }
 
 class _CountingState extends State<Counting> {
-  late final List<String> _names =
-      List.generate(widget.numberOfPlayers, (i) => 'Player ${i + 1}');
+  late final List<String> _names = List.generate(
+    widget.numberOfPlayers,
+    (i) => 'Player ${i + 1}',
+  );
   late List<int> _levels;
   late List<int> _gold;
 
@@ -53,6 +56,7 @@ class _CountingState extends State<Counting> {
       appBar: AppBar(
         title: const Text('Munchkin'),
         actions: [
+          const ThemeToggle(),
           IconButton(
             tooltip: 'New game',
             icon: const Icon(Icons.restart_alt),

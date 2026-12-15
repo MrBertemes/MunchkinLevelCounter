@@ -46,7 +46,9 @@ class Player extends StatelessWidget {
         ],
       ),
     );
-    if (result != null && result.trim().isNotEmpty) onNameChanged(result.trim());
+    if (result != null && result.trim().isNotEmpty) {
+      onNameChanged(result.trim());
+    }
   }
 
   @override
