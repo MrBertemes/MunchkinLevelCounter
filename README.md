@@ -10,7 +10,7 @@ A small Flutter app for tracking each player's level and gold during a game of M
 - Raise or lower each player's level from 1 to 10; reaching 10 highlights the winner
 - Add or remove gold in steps of 100 (it never drops below 0)
 - "New game" button resets every level and all gold, and keeps the names
-- Light and dark theme, following the system setting
+- Light and dark theme: follows the system setting until you pick one with the toggle, and the app remembers your choice
 - Munchkin-style font and app icon
 
 ## Platforms

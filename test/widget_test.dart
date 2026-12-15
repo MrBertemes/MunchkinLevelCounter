@@ -2,6 +2,7 @@ import 'package:counter/main.dart';
 import 'package:counter/widgets/theme_toggle.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // Logical sizes: iPhone SE (smallest current), standard iPhone, Pro Max.
 const screens = [Size(375, 667), Size(390, 844), Size(440, 956)];
@@ -26,6 +27,8 @@ Future<void> openGame(
 }
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   for (final size in screens) {
     for (final mode in [ThemeMode.light, ThemeMode.dark]) {
       testWidgets('6 players fit without overflow on $size ($mode)', (
@@ -74,5 +77,16 @@ void main() {
     await tester.tap(find.byTooltip('Switch to light mode'));
     await tester.pumpAndSettle();
     expect(brightness(), Brightness.light);
+  });
+
+  test('theme choice is saved and loaded', () async {
+    await setThemeMode(ThemeMode.dark);
+    themeMode.value = ThemeMode.system;
+    await loadThemeMode();
+    expect(themeMode.value, ThemeMode.dark);
+
+    SharedPreferences.setMockInitialValues({'themeMode': 'bogus'});
+    await loadThemeMode();
+    expect(themeMode.value, ThemeMode.system);
   });
 }

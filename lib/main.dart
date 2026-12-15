@@ -3,7 +3,11 @@ import 'package:counter/pages/counting.dart';
 import 'package:counter/widgets/theme_toggle.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() => runApp(const MunchkinApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await loadThemeMode();
+  runApp(const MunchkinApp());
+}
 
 class MunchkinApp extends StatelessWidget {
   const MunchkinApp({super.key});
