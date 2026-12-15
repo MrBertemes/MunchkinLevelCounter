@@ -5,10 +5,12 @@ A small Flutter app for tracking each player's level and gold during a game of M
 ## Features
 
 - Pick 3, 4, 5 or 6 players
+- All players fit on one screen, no scrolling, from iPhone SE up to Pro Max
 - Rename each player by tapping their name
 - Raise or lower each player's level from 1 to 10; reaching 10 highlights the winner
 - Add or remove gold in steps of 100 (it never drops below 0)
 - "New game" button resets every level and all gold, and keeps the names
+- Light and dark theme, following the system setting
 - Munchkin-style font and app icon
 
 ## Platforms

@@ -9,7 +9,6 @@ class Counting extends StatefulWidget {
   State<Counting> createState() => _CountingState();
 }
 
-// State lives here, not in each Player, so scrolling a card off-screen doesn't reset it.
 class _CountingState extends State<Counting> {
   late final List<String> _names =
       List.generate(widget.numberOfPlayers, (i) => 'Player ${i + 1}');
@@ -61,16 +60,25 @@ class _CountingState extends State<Counting> {
           ),
         ],
       ),
-      body: ListView.builder(
-        padding: const EdgeInsets.all(8),
-        itemCount: widget.numberOfPlayers,
-        itemBuilder: (context, i) => Player(
-          name: _names[i],
-          level: _levels[i],
-          gold: _gold[i],
-          onNameChanged: (v) => _names[i] = v,
-          onLevelChanged: (v) => setState(() => _levels[i] = v),
-          onGoldChanged: (v) => setState(() => _gold[i] = v),
+      // Every player gets an equal share of the screen, so all of them are always visible.
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: Column(
+            children: [
+              for (var i = 0; i < widget.numberOfPlayers; i++)
+                Expanded(
+                  child: Player(
+                    name: _names[i],
+                    level: _levels[i],
+                    gold: _gold[i],
+                    onNameChanged: (v) => setState(() => _names[i] = v),
+                    onLevelChanged: (v) => setState(() => _levels[i] = v),
+                    onGoldChanged: (v) => setState(() => _gold[i] = v),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

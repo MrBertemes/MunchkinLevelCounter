@@ -13,6 +13,11 @@ class MunchkinApp extends StatelessWidget {
       title: 'Munchkin Level Counter',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: Colors.brown, fontFamily: 'Munchkin'),
+      darkTheme: ThemeData(
+        colorSchemeSeed: Colors.brown,
+        brightness: Brightness.dark,
+        fontFamily: 'Munchkin',
+      ),
       routes: {
         '/': (context) => const Choice(),
         '/count': (context) => Counting(
